@@ -1,21 +1,29 @@
-### `outpbem <- compute_pbem()`
-```
+### compute_pbem()
+```R
+outpbem <- compute_pbem()
+
 outpbem$bperr
 outpbem$bperr_summary
 outpbem$bperr_tabstat
 ```
-### `outafth <- compute_afthreshold()`
-```
+### compute_afthreshold()
+```R
+outafth <- compute_afthreshold()
+
 outafth$th_results
 outafth$th_results_bin
 outafth$datacount_bin
 ```
-### `afthcor <- adjust_af_threshold_table()`
-```
+### adjust_af_threshold_table()
+```R
+afthcor <- adjust_af_threshold_table()
+
 afthcor$info.tab
 afthcor$minaf_cov_corrected
 ```
-### `calls <- callsnvs()`
+### callsnvs()
 ```
+calls <- callsnvs()
+
 calls$tabsnvs_index
 ```
