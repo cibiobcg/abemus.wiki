@@ -1,1 +1,1 @@
-Welcome to the rpabemus wiki!
+R package for abemus
