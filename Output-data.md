@@ -22,7 +22,7 @@ afthcor$info.tab
 afthcor$minaf_cov_corrected
 ```
 ### callsnvs()
-```
+```R
 calls <- callsnvs()
 
 calls$tabsnvs_index
