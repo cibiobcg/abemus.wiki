@@ -27,3 +27,7 @@ calls <- callsnvs()
 
 calls$tabsnvs_index
 ```
+### apply_scaling_factor()
+```R
+calls$tabsnvs_index_scalfact <- apply_scaling_factor()
+```
