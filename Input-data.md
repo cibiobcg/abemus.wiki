@@ -51,9 +51,9 @@ split_pacbam_bychrom(targetbed = "/my_project/info/regions_merged.bed",
                      pacbamfolder = "/my_project/data/PaCBAM_outdir",
                      pacbamfolder_bychrom = "/my_project/data/PaCBAM_outdir_bychrom")
 ```
-> `pacbamfolder_bychrom` out directory is not created by the `split_pacbam_bychrom()` function, make sure to create it in advance.
+> The `pacbamfolder_bychrom` out directory is not created by the `split_pacbam_bychrom()` function, make sure to create it in advance.
 
-The output folder will contains a subfolder for each samples (cases and controls) with `.pileup` and `.pabs` data by chromosome:  
+Output data will be written in the indicated `pacbamfolder_bychrom` and it will contain a subfolder for each sample (both cases and controls) with `.pileup` and `.pabs` data split by chromosome:  
 ```
 pacbamfolder_bychrom/
    SAMPLE_id/
@@ -66,4 +66,4 @@ pacbamfolder_bychrom/
          chr3.pabs
          ...
 ```
-> Only data present in the folder `pacbamfolder_bychrom` will be used in the downstream analysis.
+> Only data present in the folder `pacbamfolder_bychrom` will be considered in the downstream analysis.
