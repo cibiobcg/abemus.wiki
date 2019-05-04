@@ -39,10 +39,6 @@ column 3: Ending position of the genomic region.
 ```
 > The ending position is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as start_base=0, end_base=100, and span the bases numbered 0-99.
 
-## Pileup folders
-### `pileups` 
-### `snvs`
-
-## Pileup folders split by chromosome
-### `pileups/by_chromosome`
-### `snvs/by_chromosome`
+## Per-base pileup data
+### Get `pileup` and `pabs` data with PaCBAM 
+### Split `pileup` and `pabs` data by chromosome
