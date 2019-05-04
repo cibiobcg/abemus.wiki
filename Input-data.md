@@ -52,7 +52,7 @@ split_pacbam_bychrom(targetbed = "/my_project/info/regions_merged.bed",
                      pacbamfolder = "/my_project/data/PaCBAM_outdir",
                      pacbamfolder_bychrom = "/my_project/data/PaCBAM_outdir_bychrom")
 ```
-The `targetbed` is the BED tab-delimited file with [targeted genomic regions](https://github.com/ncasiraghi/rpabemus/wiki/Input-data/_edit#targeted-genomic-regions);<br/>
+The `targetbed` is the BED tab-delimited file with [targeted genomic regions](https://github.com/ncasiraghi/rpabemus/wiki/Input-data/#targeted-genomic-regions);<br/>
 The `pacbamfolder` is the folder in which original `.pileup` and `.pabs` output data from PaCBAM are saved;<br/>
 Output data will be written in the indicated `pacbamfolder_bychrom` and it will contain a subfolder for each sample (both cases and controls) with `.pileup` and `.pabs` data split by chromosome:  
 ```
