@@ -27,6 +27,8 @@ PT04   CASE_E   /my_project/data/CASE_E.bam   NA       NA
 Control samples `CTRL_A`, `CTRL_B`, `CTRL_C` and `CTRL_D` will be used to build the GSE.<br/>
 Case samples `CASE_A`, `CASE_B`, `CASE_C` will be investigated to check for somatic snvs.
 
+## Targeted genomic regions
+
 ## Pileup folders
 ### `pileups` 
 ### `snvs`
