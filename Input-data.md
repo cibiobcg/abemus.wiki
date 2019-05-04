@@ -33,11 +33,11 @@ Case samples `CASE_A`, `CASE_B`, `CASE_C` will be investigated to check for soma
 The 3 required BED fields are:
 
 ```
-column 1: The name of the chromosome (_chr_ annotation must be consistent with the one in BAM files).
-column 2: The starting position (_start_base_) of the genomic region in the chromosome.
-column 3: The ending position (_end_base_) of the genomic region in the chromosome.
-
-> The `end_base` is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as `start_base`=0, `end_base`=100, and span the bases numbered 0-99.
+column 1: The name of the chromosome ("chr" annotation must be consistent with the one in BAM files).
+column 2: The starting position of the genomic region.
+column 3: The ending position of the genomic region.
+```
+> The ending position is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as start_base=0, end_base=100, and span the bases numbered 0-99.
 
 ## Pileup folders
 ### `pileups` 
