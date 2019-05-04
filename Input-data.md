@@ -24,8 +24,8 @@ PT02   CASE_C   /my_project/data/CASE_C.bam   CTRL_C   /my_project/data/CASE_
 PT03   NA       NA                            CTRL_D   /my_project/data/CASE_D.bam
 PT04   CASE_E   /my_project/data/CASE_E.bam   NA       NA   
 ```
-Control samples CTRL_A, CTRL_B, CTRL_C and CTRL_D will be used to build the GSE.<br/>
-Case samples CASE_A, CASE_B, CASE_C will be investigated to check for somatic snvs.
+Control samples `CTRL_A`, `CTRL_B`, `CTRL_C` and `CTRL_D` will be used to build the GSE.<br/>
+Case samples `CASE_A`, `CASE_B`, `CASE_C` will be investigated to check for somatic snvs.
 
 ## Pileup folders
 ### `pileups` 
