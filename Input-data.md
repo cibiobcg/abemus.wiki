@@ -28,7 +28,7 @@ Control samples `CTRL_A`, `CTRL_B`, `CTRL_C` and `CTRL_D` will be used to build 
 Case samples `CASE_A`, `CASE_B`, `CASE_C` will be investigated to check for somatic snvs.
 
 ## Targeted genomic regions 
-`rpabemus` looks for snvs in genomic regions of interest. These genomic regions must be in the [BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) tab-delimited format and sorted (i.e. [bedtools sort](https://bedtools.readthedocs.io/en/latest/content/tools/sort.html)). There is no column header.<br/>
+`rpabemus` looks for snvs in genomic regions of interest. These genomic regions must be in the [BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) tab-delimited format and sorted (i.e. [sortBed](https://bedtools.readthedocs.io/en/latest/content/tools/sort.html)). There is no column header.<br/>
 
 The 3 required BED fields are:
 
