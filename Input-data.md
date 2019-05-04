@@ -45,15 +45,13 @@ column 3: Ending position of the genomic region.
 ### Split `.pileup` and `.pabs` data by chromosome
 Pileup data from PaCBAM tool are split by chromosome in order to speed up the computational workflow. This task can be achieved by the `rpabemus` built-in function `split_pacbam_bychrom()` 
 
-**Usage**
+**Usage** ( `?split_pacbam_bychrom` )
 ```R
 split_pacbam_bychrom(targetbed = "/my_project/info/regions_merged.bed",
                      pacbamfolder = "/my_project/data/PaCBAM_outdir",
                      pacbamfolder_bychrom = "/my_project/data/PaCBAM_outdir_bychrom")
-
-to get more info: ?split_pacbam_bychrom
 ```
-> `pacbamfolder_bychrom` out directory is not created by the `split_pacbam_bychrom()` function, thus make sure to create it in advance.
+> `pacbamfolder_bychrom` out directory is not created by the `split_pacbam_bychrom()` function, make sure to create it in advance.
 
 The output folder will contains a subfolder for each samples (cases and controls) with `.pileup` and `.pabs` data by chromosome:  
 ```
