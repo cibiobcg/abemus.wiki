@@ -10,7 +10,7 @@ column 5: The full path to the matched-case control sample BAM file.
 
 * This field must be unique.
 ```
-* What if I have more control than case samples ?<br/> 
+* What if I have controls without matched-case samples ?<br/> 
 _rpabemus_ uses control samples to build a global error-sequencing (GSE) distribution. Keep control samples without matched-case in the simple info file and fill the corresponding case column with a _NA_. 
 
 * What if I have cases without matched-control samples ?<br/> 
