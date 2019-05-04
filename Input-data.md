@@ -33,9 +33,9 @@ Case samples `CASE_A`, `CASE_B`, `CASE_C` will be investigated to check for soma
 The 3 required BED fields are:
 
 ```
-column 1: The name of the chromosome ("chr" annotation must be consistent with the one in BAM files).
-column 2: The starting position of the genomic region.
-column 3: The ending position of the genomic region.
+column 1: Chromosome name ("chr" annotation must be consistent with the one in BAM file).
+column 2: Starting position of the genomic region.
+column 3: Ending position of the genomic region.
 ```
 > The ending position is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as start_base=0, end_base=100, and span the bases numbered 0-99.
 
