@@ -27,7 +27,17 @@ PT04   CASE_E   /my_project/data/CASE_E.bam   NA       NA
 Control samples `CTRL_A`, `CTRL_B`, `CTRL_C` and `CTRL_D` will be used to build the GSE.<br/>
 Case samples `CASE_A`, `CASE_B`, `CASE_C` will be investigated to check for somatic snvs.
 
-## Targeted genomic regions
+## Targeted genomic regions 
+`rpabemus` looks for snvs in genomic regions of interest. These genomic regions must be in the [BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) tab-delimited format and sorted (i.e. [bedtools sort](https://bedtools.readthedocs.io/en/latest/content/tools/sort.html)). There is no column header.<br/>
+
+The 3 required BED fields are:
+
+```
+column 1: The name of the chromosome (_chr_ annotation must be consistent with the one in BAM files).
+column 2: The starting position (_start_base_) of the genomic region in the chromosome.
+column 3: The ending position (_end_base_) of the genomic region in the chromosome.
+
+> The `end_base` is not included in the display of the feature. For example, the first 100 bases of a chromosome are defined as `start_base`=0, `end_base`=100, and span the bases numbered 0-99.
 
 ## Pileup folders
 ### `pileups` 
