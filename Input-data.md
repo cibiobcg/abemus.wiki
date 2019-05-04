@@ -1,5 +1,5 @@
 ## Sample info file
-The sample info file include details about samples that are going to be processed by `rpabemus`.<br/> 
+The sample info file includes details about samples that are processed by `rpabemus`.<br/> 
 The format is simply 5 columns, tab-delimited, and there is no column header.
 ```
 column 1: The patient ID.
