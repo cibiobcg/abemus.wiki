@@ -1,5 +1,9 @@
 ## Sample info file
 
-## Pileups folder
-### Cases
-### Controls
+## Pileup folders
+### pileups 
+### snvs
+
+## Pileup folders split by chromosome
+### pileups/by_chromosome
+### snvs/by_chromosome
