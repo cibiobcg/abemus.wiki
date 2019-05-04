@@ -16,6 +16,15 @@ _rpabemus_ uses control samples to build a global error-sequencing (GSE) distrib
 * What if I have cases without matched-control samples ?<br/> 
 _rpabemus_ considers only cases with matched-control sample to accurately call somatic snvs. Exclude case samples without matched-control from the sample info file or just fill the corresponding control column with a _NA_, _rpabemus_ will skip that row during the analysis.
 
+Here an example of valid sample info file:
+```R
+PT01   CASE_A   /my_project/data/CASE_A.bam   CTRL_A   /my_project/data/CASE_A.bam
+PT01   CASE_B   /my_project/data/CASE_B.bam   CTRL_B   /my_project/data/CASE_B.bam
+PT02   CASE_C   /my_project/data/CASE_C.bam   CTRL_C   /my_project/data/CASE_C.bam
+PT03   NA       NA                            CTRL_D   /my_project/data/CASE_D.bam
+PT04   CASE_E   /my_project/data/CASE_E.bam   NA       NA   
+```
+
 ## Pileup folders
 ### `pileups` 
 ### `snvs`
