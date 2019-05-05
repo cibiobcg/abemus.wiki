@@ -19,7 +19,7 @@ The structure of the `outdir` folder will be:
 ```
 Abemus_analysis/
    BaseErrorModel/
-      bperr.tsv
+      pbem_tab.RData
       bperr_summary.tsv
       pbem_background.tsv
       afgtz.tsv
@@ -49,7 +49,7 @@ outpbem <- compute_pbem(sample.info.file = sample.info.file,
                         outdir = outdir,
                         pacbamfolder_bychrom = pacbamfolder_bychrom)
 # outs
-head( outpbem$bperr )
+head( outpbem$pbem_tab )
 outpbem$bperr_summary
 outpbem$bperr_tabstat
 
@@ -58,7 +58,7 @@ outpbem$bperr_tabstat
 ```
 By using this setting (default), the per-base error model will be computed using only positions with an allelic fraction < 0.2 (`af_max_to_compute_pbem`) and at coverage > 10 (`coverage_min_to_compute_pbem`). Similarly, the GSE distribution will be built using only positions with an allelic fraction < 0.2 (`af_max_to_compute_thresholds`) and coverage > 10 (`coverage_min_to_compute_thresholds`). Coverage-dependent GSE distributions are computed by grouping together positions accordingly with the `coverage_binning` parameter.    
 
-`outpbem$bperr` : The main output is a `data.frame` reporting for each targeted position coverage information collected across the set of control samples (i.e. total coverage, number of reads supporting the reference and alternative alleles). column `bperr` indicates the sequencing error computed for each position.<br/>
+`outpbem$pbem_tab` : The main output is a `data.frame` reporting for each targeted position coverage information collected across the set of control samples (i.e. total coverage, number of reads supporting the reference and alternative alleles). column `bperr` indicates the sequencing error computed for each position.<br/>
 `outpbem$bperr_summary` : The `summary()` of the per-base sequencing error distribution.<br/>
 `outpbem$bperr_tabstat` : The background per-base sequencing error values.<br/>
 Data for GSE distributions are saved in files `afgtz.tsv` and `afz.RData` and stored in the default out folder `file.path( outdir, "BaseErrorModel" )`.<br/>
