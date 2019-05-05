@@ -37,7 +37,7 @@ Abemus_analysis/
 ```
 
 ### 1. Compute the per-base error model
-Control samples listed in the sample `sample.info.file` are used to compute the GSE, the coverage-based GSE and the per-base error model.
+Control samples listed in the `sample.info.file` are used to compute the GSE, the coverage-based GSE and the per-base error model.
 ```R
 outpbem <- compute_pbem(sample.info.file = sample.info.file,
                         af_max_to_compute_pbem = 0.2,
