@@ -123,7 +123,7 @@ Third, each retained position is annotated with the corresponding `bperr` and th
 > All outs from the `callsnvs()` function are automatically saved as tab-delimited files in the default out folder `file.path( outdir, "Results" )`. You can indicate the name of a different out folder using the parameter `outdir.calls.name`, so that your outputs will be in `file.path( outdir, outdir.calls.name )`.
 
 ### 5. Filter somatic snvs using the per-base error model
-For each `pmtab_F3_CASE_id.tsv` table listed in `calls$tabsnvs_index`, the `apply_scaling_factor()` function adjust and applies the `filter.pbem_coverage` value as specified by the scaling factor `R` (default: R=1). 
+For each `pmtab_F3_CASE_id.tsv` table listed in the `tabindex` table, the `apply_scaling_factor()` function adjusts, as specified by the scaling factor `R` (default: R=1), and applies the `filter.pbem_coverage` value to get the final list of putative somatic snvs that will be saved in table `pmtab_F3_R_CASE_id.tsv`. 
 ```R
 calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = calls$tabsnvs_index,
                                                      R = 1 )
