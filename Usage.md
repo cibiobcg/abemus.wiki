@@ -46,7 +46,7 @@ Data created in `step 1` are used here to compute allelic fractions thresholds. 
 ```R
 outafth <- compute_afthreshold(outdir = outdir,
                                pbem_dir = file.path(outdir,"BaseErrorModel"),
-                               coverage_binning = 50) # must be the same used in compute_pbem()
+                               coverage_binning = 50) # ! the same used in compute_pbem()
 
 # outs
 head( outafth$th_results )
