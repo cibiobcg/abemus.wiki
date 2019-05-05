@@ -1,9 +1,10 @@
 ## Computational workflow
-In `step 1` and `step 2` only **control samples** are used to build the per-base error model and compute both coverage-dependent and coverage-independent allelic fraction thresholds. In `step 4` **case samples** are inspected and somatic snvs are called based on both custom filtering criteria (i.e. minimum coverage, minimum number of reads supporting an alternative allele) and allelic fraction thresholds (optimised in `step 3`). Then in `step 5`, the per-base error model computed in step 1 is exploited to further refine the final set of putative somatic snvs. Finally, output table with snvs calls can be formatted to get functional annotations by external tools (i.e. [Oncotator](https://portals.broadinstitute.org/oncotator/)).    
+In `step 1` and `step 2` only **control samples** are used to build the per-base error model and compute both coverage-dependent and coverage-independent allelic fraction thresholds. In `step 4` **case samples** are inspected and somatic snvs are called based on both custom filtering criteria (i.e. minimum coverage, minimum number of reads supporting an alternative allele) and allelic fraction thresholds (optimised in `step 3`). Then in `step 5`, the per-base error model computed in step 1 is exploited to further refine the final set of putative somatic snvs. Finally, output table with snvs calls can be formatted to get functional annotations by external tools (i.e. [Oncotator](https://portals.broadinstitute.org/oncotator/)).
+<br/>
 <br/>Since the following inputs are used in all the main steps, you can initialise them just once at the beginning of your script:  
 ```R
 # inputs
-outdir <-  "/my_project/abemus_analysis/"
+outdir <-  "/my_project/Abemus_analysis/"
 sample.info.file <- "/my_project/info/sample_info_file.tsv"
 targetbp <- # to be updated
 pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
@@ -12,6 +13,28 @@ pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 `targetbp` : The folder where you created `TargetPositions_chr.RData` data as described [here]    
 `sample_info_file.tsv` : The info file formatted as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#sample-info-file).<br/>
 `pacbamfolder_bychrom` : The path where you created per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
+<br/>
+<br/>
+The structure of the `outdir` folder will be:
+```
+Abemus_analysis/
+   BaseErrorModel/
+      bperr.tsv
+      bperr_summary.tsv
+      pbem_background.tsv
+      afgtz.tsv
+      afz.RData
+   Controls/
+      datathreshold.RData
+      minaf_cov_corrected.RData
+   Results/
+      CASE_id
+         pmtab_F1_CASE_id.tsv
+         pmtab_F2_CASE_id.tsv
+         pmtab_F3_CASE_id.tsv
+         pmtab_F3_R_CASE_id.tsv
+      ...
+```
 
 ### 1. Compute the per-base error model
 Control samples listed in the sample `sample.info.file` are used to compute the GSE, the coverage-based GSE and the per-base error model.
@@ -77,17 +100,24 @@ head( afthcor$minaf_cov_corrected )
 > All outs from the `adjust_af_threshold_table()` function are automatically saved as `.RData` files in the indicated `controls_dir`.
 
 ### 4. Call somatic snvs in case samples
+Case samples listed in the sample sample.info.file (with the matched-control sample) are here investigated to look for somatic snvs. The `callsnvs()` uses data generated in `step 1`, `step 2` and `step 3`. Indicate the `pbem_dir` and the `afthcor$minaf_cov_corrected` accordingly with the data that you want to use for the `step 4`.     
 ```R
 calls <- callsnvs(sample.info.file = sample.info.file,
-                  PBEsim = PBEsim_data, # check how to include data in the r package
                   minaf_cov_corrected = afthcor$minaf_cov_corrected,
+                  pbem_dir = file.path(outdir,"BaseErrorModel")
+                  PBEsim = PBEsim_data, # check how to include data in the r package
                   outdir = outdir,
-                  outdir.calls.name = "Results",
                   targetbp = targetbp,
                   pacbamfolder_bychrom = pacbamfolder_bychrom)
 
 head( calls$tabsnvs_index )
+
+# info and params
+?callsnvs()
 ```
+
+> All outs from the `callsnvs()` function are automatically saved as tab-delimited files in the default out folder `file.path( outdir, "Results" )`. You can indicate the name of a different out folder using the parameter `outdir.calls.name`, so that your outputs will be in `file.path( outdir, outdir.calls.name )`.
+
 ### 5. Filter somatic snvs using the per-base error model
 ```R
 calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = calls$tabsnvs_index,
