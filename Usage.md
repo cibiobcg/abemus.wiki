@@ -17,6 +17,11 @@ pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 Control samples listed in the sample `sample.info.file` are used to compute the GSE, the coverage-based GSE and the the per-base error model.
 ```R
 outpbem <- compute_pbem(sample.info.file = sample.info.file,
+                        af_max_to_compute_pbem = 0.2,
+                        coverage_min_to_compute_pbem = 10,
+                        coverage_binning = 50,
+                        af_max_to_compute_thresholds = 0.2,
+                        coverage_min_to_compute_thresholds = 10,
                         targetbp = targetbp,
                         outdir = outdir,
                         pacbamfolder_bychrom = pacbamfolder_bychrom)
@@ -24,9 +29,14 @@ outpbem <- compute_pbem(sample.info.file = sample.info.file,
 head( outpbem$bperr )
 outpbem$bperr_summary
 outpbem$bperr_tabstat
+
+# info and params
+?compute_pbem()
 ```
+By using this setting (default), the per-base error model will be computed using only positions with an allelic fraction < 0.2 (`af_max_to_compute_pbem`) and at coverage > 10 (`coverage_min_to_compute_pbem`). Similarly, the GSE distribution will be built using only positions with an allelic fraction < 0.2 (`af_max_to_compute_thresholds`) and coverage > 10 (`coverage_min_to_compute_thresholds`). Coverage-dependent GSE distributions are computed by grouping together positions accordingly with the `coverage_binning` parameter.    
+
 `outpbem$bperr` : The main output is a `data.frame` reporting for each targeted position coverage information collected across the set of control samples (i.e. total coverage, number of reads supporting the reference and alternative alleles). column `bperr` indicates the sequencing error computed for each position.<br/>
-`outpbem$bperr_summary` : The `summary()` information about the per-base sequencing error distribution.<br/>
+`outpbem$bperr_summary` : The `summary()` of the per-base sequencing error distribution.<br/>
 `outpbem$bperr_tabstat` : The background per-base sequencing error values.<br/>
 > Outs from the `compute_pbem()` function are automatically saved as `.RData` and tab-delimited files in the default out folder `file.path(outdir,"BaseErrorModel")`.
 
@@ -39,6 +49,9 @@ outafth <- compute_afthreshold(outdir = outdir,
 head( outafth$th_results )
 head( outafth$th_results_bin )
 head( outafth$datacount_bin )
+
+# info and params
+?compute_afthreshold()
 ```
 ### 3. Adjust coverage-dependent allelic fraction thresholds    
 ```R
