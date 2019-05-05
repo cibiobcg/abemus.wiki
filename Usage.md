@@ -38,13 +38,15 @@ By using this setting (default), the per-base error model will be computed using
 `outpbem$bperr` : The main output is a `data.frame` reporting for each targeted position coverage information collected across the set of control samples (i.e. total coverage, number of reads supporting the reference and alternative alleles). column `bperr` indicates the sequencing error computed for each position.<br/>
 `outpbem$bperr_summary` : The `summary()` of the per-base sequencing error distribution.<br/>
 `outpbem$bperr_tabstat` : The background per-base sequencing error values.<br/>
-Data for the GSE distributions as saved in files `afgtz.tsv` and `afz.RData` and stored in the default out folder `file.path( outdir, "BaseErrorModel" )`.<br/>
+Data for GSE distributions are saved in files `afgtz.tsv` and `afz.RData` and stored in the default out folder `file.path( outdir, "BaseErrorModel" )`.<br/>
 > All outs from the `compute_pbem()` function are automatically saved as `.RData` and tab-delimited files in the default out folder `file.path( outdir, "BaseErrorModel" )`. You can indicate the name of a different out folder using the parameter `outdir.bperr.name`, so that your outputs will be in `file.path( outdir, outdir.bperr.name )`.
 
 ### 2. Compute allelic fraction thresholds
+Data created in `step 1` are used here to compute allelic fractions thresholds. The `compute_afthreshold()` function will look for `afgtz.tsv` and `afz.RData` data in the `pbem_dir` (as for `step 1` the default directory is file.path(outdir,"BaseErrorModel"), indicate a different path if you want to use a different folder).
 ```R
 outafth <- compute_afthreshold(outdir = outdir,
-                               pbem_dir = file.path(outdir,"BaseErrorModel"))
+                               pbem_dir = file.path(outdir,"BaseErrorModel"),
+                               coverage_binning = 50) # must be the same used in compute_pbem()
 
 # outs
 head( outafth$th_results )
