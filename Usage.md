@@ -133,6 +133,6 @@ head( calls$tabsnvs_index_scalfact )
 # info and params
 ?apply_scaling_factor()
 ```
-`calls$tabsnvs_index_scalfact` : The `calls$tabsnvs_index` (or another `calls$tabsnvs_index_scalfact`) with 1 additional column indicating for each case&matched-control sample the path to the filtered `pmtab_F3_R_CASE_id.tsv` table by using the specified the scaling factor `R`.
+`calls$tabsnvs_index_scalfact` : The `tabindex` table with 1 additional column indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_R_CASE_id.tsv` by using the specified scaling factor `R`.
 
 ### 6. Format outputs to get functional annotations 
