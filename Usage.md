@@ -14,7 +14,7 @@ pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 `pacbamfolder_bychrom` : The path where you created per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
 
 ### 1. Compute the per-base error model
-Control samples listed in the sample `sample.info.file` are used to compute the GSE, the coverage-based GSE and the the per-base error model.
+Control samples listed in the sample `sample.info.file` are used to compute the GSE, the coverage-based GSE and the per-base error model.
 ```R
 outpbem <- compute_pbem(sample.info.file = sample.info.file,
                         af_max_to_compute_pbem = 0.2,
