@@ -53,7 +53,8 @@ head( calls$tabsnvs_index )
 ```
 ### 5. Filter somatic snvs using the per-base error model
 ```R
-calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = calls$tabsnvs_index, R = 0.5 )
+calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = calls$tabsnvs_index,
+                                                     R = 0.5 )
 
 head( calls$tabsnvs_index_scalfact )
 ```
