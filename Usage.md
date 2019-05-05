@@ -115,6 +115,9 @@ head( calls$tabsnvs_index )
 # info and params
 ?callsnvs()
 ```
+First, custom filtering criteria are applied to the per-base pileup data. For example, by default only positions with coverage > 10 in both case and matched-control samples are considered in the next steps. Find out more details about custom params `mincov`, `mincovgerm`, `minalt` and `maxafgerm` by using `?callsnvs()`. Positions passing the first filtering criteria are saved in the tab-delimited table `pmtab_F1_CASE_id.tsv`.<br/>
+Second,
+Third
 
 > All outs from the `callsnvs()` function are automatically saved as tab-delimited files in the default out folder `file.path( outdir, "Results" )`. You can indicate the name of a different out folder using the parameter `outdir.calls.name`, so that your outputs will be in `file.path( outdir, outdir.calls.name )`.
 
