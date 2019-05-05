@@ -1,5 +1,5 @@
 ### _rpabemus_
-`rpabemus` can then be installed from github:
+`rpabemus` can be installed from github:
 ```R
 # install required libraries
 install.packages( "devtools" ) 
