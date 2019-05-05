@@ -14,6 +14,7 @@ pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 `pacbamfolder_bychrom` : The path where you created per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
 
 ### 1. Compute the per-base error model
+Control samples listed in the sample `sample.info.file` are used to compute the GSE, the coverage-based GSE and the the per-base error model.
 ```R
 outpbem <- compute_pbem(sample.info.file = sample.info.file,
                         targetbp = targetbp,
@@ -24,6 +25,11 @@ head( outpbem$bperr )
 outpbem$bperr_summary
 outpbem$bperr_tabstat
 ```
+`outpbem$bperr` : The main output is a `data.frame` reporting for each targeted position coverage information collected across the set of control samples (i.e. total coverage, number of reads supporting the reference and alternative alleles). column `bperr` indicates the sequencing error computed for each position.<br/>
+`outpbem$bperr_summary` : The `summary()` information about the `bperr` distribution.<br/>
+`outpbem$bperr_tabstat` : Background per-base sequencing error values. Specifically the `background_bperr` value computed as `sum(outpbem$bperr$tot_reads_supporting_alt) / sum(outpbem$bperr$tot_coverage)` and the `mean_bperr` value computed as `mean(outpbem$bperr$bperr)`.<br/>
+> Outs from the `compute_pbem()` function are automatically saved as `.RData` and tab-delimited files in the default out folder `file.path(outdir,"BaseErrorModel")`.
+
 ### 2. Compute allelic fraction thresholds
 ```R
 outafth <- compute_afthreshold(outdir = outdir,
