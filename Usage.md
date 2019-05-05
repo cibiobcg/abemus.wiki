@@ -57,18 +57,25 @@ head( outafth$th_results_bin )
 ```
 `outafth$th_results` : The array of coverage-independent allelic fraction thresholds. Each value of the array is an allelic fraction threshold computed using a range of detection specifities (`names( outafth$th_results )`).    
 `outafth$th_results_bin` : The matrix of detection.specifity x bins_of_coverage. Each value is the coverage-dependent allelic fraction threshold to use given the coverage of a position and a desired `detection.specificity`.<br/>  
-> All outs from the `compute_afthreshold()` function are automatically saved as `.RData` files in the default out folder `file.path( outdir, "Controls" )`. You can indicate the name of a different out folder using the parameter `outdir.afth.name`, so that your outputs will be in `file.path( outdir, outdir.afth.name )`.
+> All outs from the `compute_afthreshold()` function are automatically saved as `datathreshold.RData` file in the default out folder `file.path( outdir, "Controls" )`. You can indicate the name of a different out folder using the parameter `outdir.afth.name`, so that your outputs will be in `file.path( outdir, outdir.afth.name )`.
 
-### 3. Adjust coverage-dependent allelic fraction thresholds    
+### 3. Adjust coverage-dependent allelic fraction thresholds
+In this step, allelic fraction thresholds estimated using problematic sparse coverage-dependent GSE distributions are tested and corrected. The `adjust_af_threshold_table()` function will look for `afgtz.tsv` and `afz.RData` data in the `pbem_dir` (default directory is file.path(outdir,"BaseErrorModel")) and `datathreshold.RData` file in the `controls_dir` (default directory is file.path(outdir,"Controls")).        
 ```R
 afthcor <- adjust_af_threshold_table(controls_dir = file.path(outdir,"Controls"),
                                      pbem_dir = file.path(outdir,"BaseErrorModel"),
                                      detection.specificity = 0.995,
                                      replicas = 1000)
 # outs
-head( afthcor$info.tab )
 head( afthcor$minaf_cov_corrected )
+
+# info and params
+?adjust_af_threshold_table()
 ```
+`afthcor$minaf_cov_corrected` : The array of corrected coverage-based allelic fraction thresholds for the `detection.specificity ` indicated.
+
+> All outs from the `adjust_af_threshold_table()` function are automatically saved as `.RData` files in the indicated `controls_dir`.
+
 ### 4. Call somatic snvs in case samples
 ```R
 calls <- callsnvs(sample.info.file = sample.info.file,
