@@ -12,7 +12,7 @@ pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 `outdir` : The main directory that will be populated with subfolders and data files generated during each step.<br/> 
 `targetbp` : The folder where you created `TargetPositions_chr.RData` data as described [here]    
 `sample_info_file.tsv` : The info file formatted as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#sample-info-file).<br/>
-`pacbamfolder_bychrom` : The path where you created per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
+`pacbamfolder_bychrom` : The path to the folder where you created the per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
 <br/>
 <br/>
 The structure of the `outdir` folder will be:
