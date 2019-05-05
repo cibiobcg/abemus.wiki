@@ -51,11 +51,14 @@ outafth <- compute_afthreshold(outdir = outdir,
 # outs
 head( outafth$th_results )
 head( outafth$th_results_bin )
-head( outafth$datacount_bin )
 
 # info and params
 ?compute_afthreshold()
 ```
+`outafth$th_results` : The array of coverage-independent allelic fraction thresholds. Each value of the array is an allelic fraction threshold computed using a range of detection specifities (`names( outafth$th_results )`).    
+`outafth$th_results_bin` : The matrix of detection.specifity x bins_of_coverage. Each value is the coverage-dependent allelic fraction threshold to use given the coverage of a position and a desired `detection.specificity`.<br/>  
+> All outs from the `compute_afthreshold()` function are automatically saved as `.RData` files in the default out folder `file.path( outdir, "Controls" )`. You can indicate the name of a different out folder using the parameter `outdir.afth.name`, so that your outputs will be in `file.path( outdir, outdir.afth.name )`.
+
 ### 3. Adjust coverage-dependent allelic fraction thresholds    
 ```R
 afthcor <- adjust_af_threshold_table(controls_dir = file.path(outdir,"Controls"),
