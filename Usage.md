@@ -58,4 +58,4 @@ calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = calls$tabsnvs_in
 
 head( calls$tabsnvs_index_scalfact )
 ```
-### 6. Format `rpabemus` outputs for functional annotations 
+### 6. Format outputs to get functional annotations 
