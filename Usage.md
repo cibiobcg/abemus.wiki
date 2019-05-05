@@ -1,6 +1,6 @@
 ## Computational workflow
 In `step 1` and `step 2` only **control samples** are used to build the per-base error model and compute both coverage-dependent and coverage-independent allelic fraction thresholds. In `step 4` **case samples** are inspected and somatic snvs are called based on both custom filtering criteria (i.e. minimum coverage, minimum number of reads supporting an alternative allele) and allelic fraction thresholds (optimised in `step 3`). Then in `step 5`, the per-base error model computed in step 1 is exploited to further refine the final set of putative somatic snvs. Finally, output table with snvs calls can be formatted to get functional annotations by external tools (i.e. [Oncotator](https://portals.broadinstitute.org/oncotator/)).    
-<br/>The following inputs are used in all the main steps:  
+<br/>Since the following inputs are used in all the main steps, you can initialise them just once at the beginning of your script:  
 ```R
 # inputs
 outdir <-  "/my_project/abemus_analysis/"
@@ -8,6 +8,8 @@ sample.info.file <- "/my_project/info/sample_info_file.tsv"
 targetbp <- # to be updated
 pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 ```
+Format the `sample_info_file.tsv` as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#sample-info-file). Indicate the full path to the `pacbamfolder_bychrom` where you saved per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
+
 ### 1. Compute the per-base error model
 ```R
 outpbem <- compute_pbem(sample.info.file = sample.info.file,
