@@ -1,6 +1,6 @@
 ## Computational workflow
 In `step 1` and `step 2` only **control samples** are used to build the per-base error model and compute both coverage-dependent and coverage-independent allelic fraction thresholds. In `step 4` **case samples** are inspected and somatic snvs are called based on both custom filtering criteria (i.e. minimum coverage, minimum number of reads supporting an alternative allele) and allelic fraction thresholds (optimised in `step 3`). Then in `step 5`, the per-base error model computed in step 1 is exploited to further refine the final set of putative somatic snvs. Finally, output table with snvs calls can be formatted to get functional annotations by external tools (i.e. [Oncotator](https://portals.broadinstitute.org/oncotator/)).    
-<br/>The following inputs are used in all the main steps:   
+<br/>The following inputs are used in all the main steps.  
 ```R
 # inputs
 outdir <-  "/my_project/abemus_analysis/"
