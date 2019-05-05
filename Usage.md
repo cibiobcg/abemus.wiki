@@ -3,17 +3,16 @@ In `step 1` and `step 2` only **control samples** are used to build the per-base
 
 ### 1. Compute the per-base error model
 ```R
-# compute per-base error model
 # inputs
-outdir <-  "~/datasetoy"
-sample.info.file <- "~/datasetoy/test_sif.tsv"
-targetbp <- "~/datasetoy/test_targetpositions/"
-pacbamfolder_bychrom <- "~/datasetoy/test_pacbam/"
+outdir <-  "/my_project/abemus_analysis/"
+sample.info.file <- "/my_project/info/sample_info_file.tsv"
+targetbp <- # to be corrected
+pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 
 outpbem <- compute_pbem(sample.info.file = sample.info.file,
-                        targetbp=targetbp,
-                        outdir=outdir,
-                        pacbamfolder_bychrom=pacbamfolder_bychrom)
+                        targetbp = targetbp,
+                        outdir = outdir,
+                        pacbamfolder_bychrom = pacbamfolder_bychrom)
 # outs
 head( outpbem$bperr )
 outpbem$bperr_summary
