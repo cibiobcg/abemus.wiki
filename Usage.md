@@ -103,6 +103,7 @@ head( afthcor$minaf_cov_corrected )
 Case samples listed in the sample sample.info.file (with the matched-control sample) are here investigated to look for somatic snvs. The `callsnvs()` uses data generated in `step 1`, `step 2` and `step 3`. Indicate the `pbem_dir` and the `afthcor$minaf_cov_corrected` accordingly with the data that you want to use for the `step 4`.     
 ```R
 calls <- callsnvs(sample.info.file = sample.info.file,
+                  AFbycov = TRUE
                   minaf_cov_corrected = afthcor$minaf_cov_corrected,
                   pbem_dir = file.path(outdir,"BaseErrorModel")
                   PBEsim = PBEsim_data, # check how to include data in the r package
@@ -115,9 +116,9 @@ head( calls$tabsnvs_index )
 # info and params
 ?callsnvs()
 ```
-First, custom filtering criteria are applied to the per-base pileup data. For example, by default only positions with coverage > 10 in both case and matched-control samples are considered in the next steps. Find out more details about custom params `mincov`, `mincovgerm`, `minalt` and `maxafgerm` by using `?callsnvs()`. Positions passing the first filtering criteria are saved in the tab-delimited table `pmtab_F1_CASE_id.tsv`.<br/>
-Second,
-Third
+First, custom filtering criteria are applied to the per-base pileup data. For example, by default only positions with coverage > 10 in both case and matched-control samples are considered in the next steps. Find out more details about custom params `mincov`, `mincovgerm`, `minalt` and `maxafgerm` by using `?callsnvs()`. Positions passing first filtering criteria are saved in the tab-delimited table `pmtab_F1_CASE_id.tsv`.<br/>
+Second, coverage-dependent allelic fraction thresholds (`AFbycov = TRUE` by default) computed in `step 2` and refined in `step 3` are applied on positions included in `pmtab_F1_CASE_id.tsv`. Positions passing also the allelic fraction based filtering criteria are saved in the tab-delimited table `pmtab_F2_CASE_id.tsv`.<br/>
+Third, each retained position is annotated with the corresponding per-base error value and saved in the tab-delimited table `pmtab_F3_CASE_id.tsv`.<br/>.   
 
 > All outs from the `callsnvs()` function are automatically saved as tab-delimited files in the default out folder `file.path( outdir, "Results" )`. You can indicate the name of a different out folder using the parameter `outdir.calls.name`, so that your outputs will be in `file.path( outdir, outdir.calls.name )`.
 
