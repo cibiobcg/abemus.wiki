@@ -60,7 +60,7 @@ head( outafth$th_results_bin )
 > All outs from the `compute_afthreshold()` function are automatically saved as `datathreshold.RData` file in the default out folder `file.path( outdir, "Controls" )`. You can indicate the name of a different out folder using the parameter `outdir.afth.name`, so that your outputs will be in `file.path( outdir, outdir.afth.name )`.
 
 ### 3. Adjust coverage-dependent allelic fraction thresholds
-In this step, allelic fraction thresholds estimated using problematic sparse coverage-dependent GSE distributions are tested and corrected. The `adjust_af_threshold_table()` function will look for `afgtz.tsv` and `afz.RData` data in the `pbem_dir` (default directory is file.path(outdir,"BaseErrorModel")) and `datathreshold.RData` file in the `controls_dir` (default directory is file.path(outdir,"Controls")).        
+In this step, allelic fraction thresholds estimated using problematic sparse coverage-dependent GSE distributions are tested and corrected. The `adjust_af_threshold_table()` function will look for `afgtz.tsv` and `afz.RData` data in the `pbem_dir` (default directory is `file.path(outdir,"BaseErrorModel")`) and `datathreshold.RData` file in the `controls_dir` (default directory is `file.path(outdir,"Controls")`).        
 ```R
 afthcor <- adjust_af_threshold_table(controls_dir = file.path(outdir,"Controls"),
                                      pbem_dir = file.path(outdir,"BaseErrorModel"),
