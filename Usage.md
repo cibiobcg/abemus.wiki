@@ -65,7 +65,7 @@ Data for GSE distributions are saved in files `afgtz.tsv` and `afz.RData` and st
 > All outs from the `compute_pbem()` function are automatically saved as `.RData` and tab-delimited files in the default out folder `file.path( outdir, "BaseErrorModel" )`. You can indicate the name of a different out folder using the parameter `outdir.bperr.name`, so that your outputs will be in `file.path( outdir, outdir.bperr.name )`.
 
 ### 2. Compute allelic fraction thresholds
-Data created in `step 1` are used here to compute allelic fractions thresholds. The `compute_afthreshold()` function will look for `afgtz.tsv` and `afz.RData` data in the `pbem_dir` (as for `step 1` the default directory is file.path(outdir,"BaseErrorModel"), indicate a different path if you want to use a different folder).
+Data created in `step 1` are used here to compute allelic fractions thresholds. The `compute_afthreshold()` function will look for `afgtz.tsv` and `afz.RData` data in the `pbem_dir` (as for `step 1` the default directory is `file.path(outdir,"BaseErrorModel")`, indicate a different path if you want to use a different folder).
 ```R
 outafth <- compute_afthreshold(outdir = outdir,
                                pbem_dir = file.path(outdir,"BaseErrorModel"),
