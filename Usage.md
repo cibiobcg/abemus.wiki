@@ -1,14 +1,15 @@
 ## Computational workflow
 In `step 1` and `step 2` only **control samples** are used to build the per-base error model and compute both coverage-dependent and coverage-independent allelic fraction thresholds. In `step 4` **case samples** are inspected and somatic snvs are called based on both custom filtering criteria (i.e. minimum coverage, minimum number of reads supporting an alternative allele) and allelic fraction thresholds (optimised in `step 3`). Then in `step 5`, the per-base error model computed in step 1 is exploited to further refine the final set of putative somatic snvs. Finally, output table with snvs calls can be formatted to get functional annotations by external tools (i.e. [Oncotator](https://portals.broadinstitute.org/oncotator/)).    
-
-### 1. Compute the per-base error model
+<br/>The following inputs are used in all the main steps:   
 ```R
 # inputs
 outdir <-  "/my_project/abemus_analysis/"
 sample.info.file <- "/my_project/info/sample_info_file.tsv"
-targetbp <- # to be corrected
+targetbp <- # to be updated
 pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
-
+```
+### 1. Compute the per-base error model
+```R
 outpbem <- compute_pbem(sample.info.file = sample.info.file,
                         targetbp = targetbp,
                         outdir = outdir,
@@ -19,11 +20,41 @@ outpbem$bperr_summary
 outpbem$bperr_tabstat
 ```
 ### 2. Compute allelic fraction thresholds
+```R
+outafth <- compute_afthreshold(outdir = outdir,
+                               pbem_dir = file.path(outdir,"BaseErrorModel"))
 
+# outs
+head( outafth$th_results )
+head( outafth$th_results_bin )
+head( outafth$datacount_bin )
+```
 ### 3. Adjust coverage-dependent allelic fraction thresholds    
-
+```R
+afthcor <- adjust_af_threshold_table(controls_dir = file.path(outdir,"Controls"),
+                                     pbem_dir = file.path(outdir,"BaseErrorModel"),
+                                     detection.specificity = 0.995,
+                                     replicas = 1000)
+# outs
+head( afthcor$info.tab )
+head( afthcor$minaf_cov_corrected )
+```
 ### 4. Call somatic snvs in case samples
+```R
+calls <- callsnvs(sample.info.file = sample.info.file,
+                  PBEsim = PBEsim_data, # check how to include data in the r package
+                  minaf_cov_corrected = afthcor$minaf_cov_corrected,
+                  outdir = outdir,
+                  outdir.calls.name = "Results",
+                  targetbp = targetbp,
+                  pacbamfolder_bychrom = pacbamfolder_bychrom)
 
+head( calls$tabsnvs_index )
+```
 ### 5. Filter somatic snvs using the per-base error model
+```R
+calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = calls$tabsnvs_index, R = 0.5 )
 
+head( calls$tabsnvs_index_scalfact )
+```
 ### 6. Format `rpabemus` outputs for functional annotations 
