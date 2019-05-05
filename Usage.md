@@ -38,7 +38,7 @@ By using this setting (default), the per-base error model will be computed using
 `outpbem$bperr` : The main output is a `data.frame` reporting for each targeted position coverage information collected across the set of control samples (i.e. total coverage, number of reads supporting the reference and alternative alleles). column `bperr` indicates the sequencing error computed for each position.<br/>
 `outpbem$bperr_summary` : The `summary()` of the per-base sequencing error distribution.<br/>
 `outpbem$bperr_tabstat` : The background per-base sequencing error values.<br/>
-Data for the GSE distributions as saved in two files `afgtz.tsv` and `afz.RData` and stored in the default out folder `file.path( outdir, "BaseErrorModel" )`.
+Data for the GSE distributions as saved in files `afgtz.tsv` and `afz.RData` and stored in the default out folder `file.path( outdir, "BaseErrorModel" )`.<br/>
 > All outs from the `compute_pbem()` function are automatically saved as `.RData` and tab-delimited files in the default out folder `file.path( outdir, "BaseErrorModel" )`. You can indicate the name of a different out folder using the parameter `outdir.bperr.name`, so that your outputs will be in `file.path( outdir, outdir.bperr.name )`.
 
 ### 2. Compute allelic fraction thresholds
