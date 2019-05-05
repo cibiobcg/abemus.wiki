@@ -8,7 +8,10 @@ sample.info.file <- "/my_project/info/sample_info_file.tsv"
 targetbp <- # to be updated
 pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 ```
-Format the `sample_info_file.tsv` as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#sample-info-file). Indicate the full path to the `pacbamfolder_bychrom` where you saved per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
+`outdir` : The main directory that will be populated with subfolders and data files generated during each step.<br/> 
+`targetbp` : The folder where you created `TargetPositions_chr.RData` data as described [here]    
+`sample_info_file.tsv` : The info file formatted as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#sample-info-file).<br/>
+`pacbamfolder_bychrom` : The path where you created per-base pileup data split by chromosome for each sample as described [here](https://github.com/ncasiraghi/rpabemus/wiki/Input-data#split-pileup-and-pabs-data-by-chromosome).
 
 ### 1. Compute the per-base error model
 ```R
