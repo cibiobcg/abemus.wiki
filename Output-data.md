@@ -2,7 +2,7 @@
 ```R
 outpbem <- compute_pbem()
 
-outpbem$bperr
+outpbem$pbem_tab
 outpbem$bperr_summary
 outpbem$bperr_tabstat
 ```
