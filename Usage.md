@@ -123,16 +123,35 @@ Third, each retained position is annotated with the corresponding `bperr` and th
 > All outs from the `callsnvs()` function are automatically saved as tab-delimited files in the default out folder `file.path( outdir, "Results" )`. You can indicate the name of a different out folder using the parameter `outdir.calls.name`, so that your outputs will be in `file.path( outdir, outdir.calls.name )`.
 
 ### 5. Filter somatic snvs using the per-base error model
-For each `pmtab_F3_CASE_id.tsv` table listed in the `tabindex` table, the `apply_scaling_factor()` function adjusts, as specified by the scaling factor `R` (default: R=1), and applies the `filter.pbem_coverage` value to get the final list of putative somatic snvs that will be saved in table `pmtab_F3_R_CASE_id.tsv`. 
+For each `pmtab_F3_CASE_id.tsv` table listed in the `tabindex` data frame, the `apply_scaling_factor()` function adjusts, as specified by the scaling factor `R`, and applies the `filter.pbem_coverage` value to get the final list of putative somatic snvs that will be saved in table `pmtab_F3_R_CASE_id.tsv`.<br/>
+There are two options to filter the `pmtab_F3_CASE_id.tsv` using the `apply_scaling_factor()` function:
+`option 1` : You can select a custom scaling factor `R`. The higher the scaling factor the higher is the cut-off applied. 
 ```R
-calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = calls$tabsnvs_index,
-                                                     R = 1 )
+tabindex <- calls$tabsnvs_index
+
+calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = tabindex,
+                                                     R = 0.5 )
 
 head( calls$tabsnvs_index_scalfact )
-
-# info and params
-?apply_scaling_factor()
 ```
-`calls$tabsnvs_index_scalfact` : The `tabindex` table with 1 additional column indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_R_CASE_id.tsv` by using the specified scaling factor `R`.
+`calls$tabsnvs_index_scalfact` : The function will return the `tabindex` table with 1 additional column indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_[R]_CASE_id.tsv` by using the specified scaling factor `R`.
+
+`option 2` : You can select a custom scaling factor `R`. The higher the scaling factor the higher is the cut-off applied. 
+```
+tabindex <- calls$tabsnvs_index
+
+# compute case samples mean coverage
+tabindex <- get_case_mean_coverage(tabindex = tabindex, pacbamfolder_bychrom = pacbamfolder_bychrom)
+
+# compute target size
+target_size <- get_target_size(targetbed = targetbed, Mbp = TRUE)
+
+calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = tabindex,
+                                                     target_size = target_size,
+                                                     use.optimal.R = TRUE,
+
+head( calls$tabsnvs_index_scalfact )
+```
+`calls$tabsnvs_index_scalfact` : The function will return the `tabindex` table with 2 additional columns indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_optimalR_CASE_id.tsv` by using the optimal  scaling factor `R` (given case sample mean coverage and target size) as reported in the column `tabcalls_f3_optimalR_used` of the output `tabsnvs_index_scalfact`.
 
 ### 6. Format outputs to get functional annotations 
