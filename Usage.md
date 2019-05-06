@@ -107,7 +107,6 @@ calls <- callsnvs(sample.info.file = sample.info.file,
                   AFbycov = TRUE
                   minaf_cov_corrected = afthcor$minaf_cov_corrected,
                   pbem_dir = file.path(outdir,"BaseErrorModel")
-                  PBEsim = PBEsim_data, # check how to include data in the r package
                   outdir = outdir,
                   targetbp = targetbp,
                   pacbamfolder_bychrom = pacbamfolder_bychrom)
