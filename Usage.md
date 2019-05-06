@@ -141,7 +141,7 @@ head( calls$tabsnvs_index_scalfact )
 `calls$tabsnvs_index_scalfact` : in `option 1` the function will return the `tabindex` data frame with 1 additional column indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_[R]_CASE_id.tsv` by using the specified factor `R`
 
 ### option 2 : optimal factor R
-`rpabemus` enables the automatic selection of the R factor (among the ones generated from an optimisation analysis) that best fits the case sample's mean coverage and target size. 
+`rpabemus` enables the automatic selection of the R factor (among the ones generated from optimisation analysis) that best fits the case sample's mean coverage and target size. 
 ```R
 # option 2
 
