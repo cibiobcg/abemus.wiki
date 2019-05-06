@@ -166,4 +166,6 @@ head( calls$tabsnvs_index_scalfact )
 ```
 `calls$tabsnvs_index_scalfact` : in `option 2` the function will return the `tabindex` table with 2 additional columns indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_optimalR_CASE_id.tsv` by using the optimal  scaling factor `R` (given case sample mean coverage and target size) as reported in the column `tabcalls_f3_optimalR_used` of the output `tabsnvs_index_scalfact`.
 
+> In both options, all outs from the apply_scaling_factor() function are automatically saved as tab-delimited files in the same folder where the original `pmtab_F3_CASE_id.tsv` table is located as indicated in the `tabindex` data frame.
+
 ### 6. Format outputs to get functional annotations 
