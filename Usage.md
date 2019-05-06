@@ -6,7 +6,7 @@ In [`step 1`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#1-compute-the-pe
 # inputs
 outdir <-  "/my_project/Abemus_analysis/"
 sample.info.file <- "/my_project/info/sample_info_file.tsv"
-targetbp <- # to be updated
+targetbed <- "/my_project/info/regions.bed"
 pacbamfolder_bychrom <- "/my_project/data/PaCBAM_outdir_bychrom"
 ```
 `outdir` : The main directory that will be populated with subfolders and data files generated during each step.<br/> 
