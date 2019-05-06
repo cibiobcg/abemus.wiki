@@ -33,6 +33,7 @@ Abemus_analysis/
          pmtab_F2_CASE_id.tsv
          pmtab_F3_CASE_id.tsv
          pmtab_F3_R_CASE_id.tsv
+         pmtab_F3_optimalR_CASE_id.tsv
       ...
 ```
 
