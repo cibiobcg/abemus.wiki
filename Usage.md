@@ -124,9 +124,11 @@ Third, each retained position is annotated with the corresponding `bperr` and th
 
 ### 5. Filter somatic snvs using the per-base error model
 For each `pmtab_F3_CASE_id.tsv` table listed in the `tabindex` data frame, the `apply_scaling_factor()` function adjusts, as specified by the factor `R`, and applies the `bperr`-based filter (column `filter.pbem_coverage` in `pmtab_F3_CASE_id.tsv`) to get the final list of putative somatic snvs that will be saved in table `pmtab_F3_R_CASE_id.tsv`.<br/>
-There are two options to filter the `pmtab_F3_CASE_id.tsv` using the `apply_scaling_factor()` function:
+There are two options to filter the `pmtab_F3_CASE_id.tsv` using the `apply_scaling_factor()` function:<br/>
 `option 1` : You can select a custom scaling factor `R` (default: `R = 1`). The higher the scaling factor the higher is the cut-off applied. 
 ```R
+# option 1
+
 tabindex <- calls$tabsnvs_index
 
 calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = tabindex,
@@ -134,10 +136,12 @@ calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = tabindex,
 
 head( calls$tabsnvs_index_scalfact )
 ```
-`calls$tabsnvs_index_scalfact` : The function will return the `tabindex` data frame with 1 additional column indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_[R]_CASE_id.tsv` by using the specified factor `R`.
+`calls$tabsnvs_index_scalfact` : The function will return the `tabindex` data frame with 1 additional column indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_[R]_CASE_id.tsv` by using the specified factor `R`.<br/>
 
 `option 2` : `rpabemus` enables the automatic selection of the R factor (among the ones generated from an optimization analysis) that best fits the case sample’s mean coverage and target size. 
 ```R
+# option 2
+
 tabindex <- calls$tabsnvs_index
 
 # compute case samples mean coverage
@@ -152,6 +156,9 @@ calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = tabindex,
                                                      use.optimal.R = TRUE,
 
 head( calls$tabsnvs_index_scalfact )
+
+# info and params
+?apply_scaling_factor()
 ```
 `calls$tabsnvs_index_scalfact` : The function will return the `tabindex` table with 2 additional columns indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_optimalR_CASE_id.tsv` by using the optimal  scaling factor `R` (given case sample mean coverage and target size) as reported in the column `tabcalls_f3_optimalR_used` of the output `tabsnvs_index_scalfact`.
 
