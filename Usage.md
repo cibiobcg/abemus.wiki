@@ -46,13 +46,14 @@ outpbem <- compute_pbem(sample.info.file = sample.info.file,
                         coverage_binning = 50,
                         af_max_to_compute_thresholds = 0.2,
                         coverage_min_to_compute_thresholds = 10,
-                        targetbp = targetbp,
+                        targetbed = targetbed,
                         outdir = outdir,
                         pacbamfolder_bychrom = pacbamfolder_bychrom)
 # outs
 head( outpbem$pbem_tab )
 outpbem$bperr_summary
-outpbem$bperr_tabstat
+outpbem$bgpbem
+outpbem$mean_pbem
 
 # info and params
 ?compute_pbem()
