@@ -42,14 +42,14 @@ column 3: Ending position of the genomic region.
 ## Per-base pileup data
 ### Get `.pileup` and `.pabs` data with PaCBAM 
 ```
-pacbam bed=regions_merged.bed vcf=snps.vcf fasta=hg19.fasta strandbias mode=5 out=PaCBAM_outdir
+pacbam bed=regions.bed vcf=snps.vcf fasta=hg19.fasta strandbias mode=5 out=PaCBAM_outdir
 ```
 ### Split `.pileup` and `.pabs` data by chromosome
 Pileup data from PaCBAM tool are split by chromosome in order to speed up the computational workflow. This task can be achieved by the `rpabemus` built-in function `split_pacbam_bychrom()` 
 
 **Usage** ( `?split_pacbam_bychrom` )
 ```R
-split_pacbam_bychrom(targetbed = "/my_project/info/regions_merged.bed",
+split_pacbam_bychrom(targetbed = "/my_project/info/regions.bed",
                      pacbamfolder = "/my_project/data/PaCBAM_outdir",
                      pacbamfolder_bychrom = "/my_project/data/PaCBAM_outdir_bychrom")
 ```
