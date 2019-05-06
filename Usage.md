@@ -20,8 +20,8 @@ The structure of the `outdir` folder will be:
 Abemus_analysis/
    BaseErrorModel/
       pbem_tab.RData
-      bperr_summary.tsv
-      pbem_background.tsv
+      bperr_summary.RData
+      pbem_background.RData
       afgtz.tsv
       afz.RData
    Controls/
@@ -109,7 +109,7 @@ calls <- callsnvs(sample.info.file = sample.info.file,
                   minaf_cov_corrected = afthcor$minaf_cov_corrected,
                   pbem_dir = file.path(outdir,"BaseErrorModel")
                   outdir = outdir,
-                  targetbp = targetbp,
+                  targetbed = targetbed,
                   pacbamfolder_bychrom = pacbamfolder_bychrom)
 
 head( calls$tabsnvs_index )
