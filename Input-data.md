@@ -10,7 +10,7 @@ column 5: The full path to the matched-tumor control sample BAM file.
 
 * This field must be unique.
 ```
-* What if you have cases without matched-control samples ?<br/> 
+* What if you have tumors without matched-control samples ?<br/> 
 `rpabemus` considers also tumors without matched-control samples to call somatic snvs. 
 
 * What if you have controls without matched-tumor samples ?<br/> 
