@@ -1,5 +1,5 @@
 ## Computational workflow
-In [`step 1`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#1-compute-the-per-base-error-model) and [`step 2`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#2-compute-allelic-fraction-thresholds) only **control samples** are used to build the per-base error model and compute both coverage-dependent and coverage-independent allelic fraction thresholds. In [`step 4`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#4-call-somatic-snvs-in-case-samples) **case samples** are inspected and somatic snvs are called based on both custom filtering criteria (i.e. minimum coverage, minimum number of reads supporting an alternative allele) and allelic fraction thresholds (optimised in [`step 3`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#3-adjust-coverage-dependent-allelic-fraction-thresholds)). Then in [`step 5`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#5-filter-somatic-snvs-using-the-per-base-error-model), the per-base error model computed in `step 1` is exploited to further refine the final set of putative somatic snvs. Finally, output table with snvs calls can be formatted to get functional annotations by external tools (i.e. [Oncotator](https://portals.broadinstitute.org/oncotator/)).
+In [`step 1`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#1-compute-the-per-base-error-model) and [`step 2`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#2-compute-allelic-fraction-thresholds) only **control samples** are used to build the per-base error model and compute both coverage-dependent and coverage-independent allelic fraction thresholds. In [`step 3`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#3-call-somatic-snvs-in-case-samples) **tumor samples** are inspected and somatic snvs are called based on both custom filtering criteria (i.e. minimum coverage, minimum number of reads supporting an alternative allele) and allelic fraction thresholds. Then in [`step 4`](https://github.com/ncasiraghi/rpabemus/wiki/Usage#4-filter-somatic-snvs-using-the-per-base-error-model), the per-base error model computed in `step 1` is exploited to further refine the final set of putative somatic snvs. Finally, output table with snvs calls can be formatted to get functional annotations by external tools (i.e. [Oncotator](https://portals.broadinstitute.org/oncotator/)).
 <br/>
 <br/>Since the following inputs are used in all the main steps, you can initialise them just once at the beginning of your script:  
 ```R
@@ -28,12 +28,12 @@ Abemus_analysis/
       datathreshold.RData
       minaf_cov_corrected.RData
    Results/
-      CASE_id
-         pmtab_F1_CASE_id.tsv
-         pmtab_F2_CASE_id.tsv
-         pmtab_F3_CASE_id.tsv
-         pmtab_F3_R_CASE_id.tsv
-         pmtab_F3_optimalR_CASE_id.tsv
+      TUMOR_id
+         pmtab_F1_TUMOR_id.tsv
+         pmtab_F2_TUMOR_id.tsv
+         pmtab_F3_TUMOR_id.tsv
+         pmtab_F3_R_TUMOR_id.tsv
+         pmtab_F3_optimalR_TUMOR_id.tsv
       ...
 ```
 
@@ -84,33 +84,18 @@ head( outafth$th_results_bin )
 `outafth$th_results_bin` : The matrix of detection.specifity x bins_of_coverage. Each value is the coverage-dependent allelic fraction threshold to use given the coverage of a position and a desired `detection.specificity`.<br/>  
 > All outs from the `compute_afthreshold()` function are automatically saved as `datathreshold.RData` file in the default out folder `file.path( outdir, "Controls" )`. You can indicate the name of a different out folder using the parameter `outdir.afth.name`, so that your outputs will be in `file.path( outdir, outdir.afth.name )`.
 
-### 3. Adjust coverage-dependent allelic fraction thresholds
-In this step, allelic fraction thresholds estimated using problematic sparse coverage-dependent GSE distributions are tested and corrected. The `adjust_af_threshold_table()` function will look for `afgtz.tsv` and `afz.RData` data in the `pbem_dir` (default directory is `file.path(outdir,"BaseErrorModel")`) and `datathreshold.RData` file in the `controls_dir` (default directory is `file.path(outdir,"Controls")`).        
-```R
-afthcor <- adjust_af_threshold_table(controls_dir = file.path(outdir,"Controls"),
-                                     pbem_dir = file.path(outdir,"BaseErrorModel"),
-                                     detection.specificity = 0.995,
-                                     replicas = 1000)
-# outs
-head( afthcor$minaf_cov_corrected )
-
-# info and params
-?adjust_af_threshold_table()
-```
-`afthcor$minaf_cov_corrected` : The array of corrected coverage-based allelic fraction thresholds for the `detection.specificity ` indicated.
-
-> All outs from the `adjust_af_threshold_table()` function are automatically saved as `.RData` files in the indicated `controls_dir`.
-
-### 4. Call somatic snvs in case samples
-Case samples listed in the sample sample.info.file (with the matched-control sample) are here investigated to look for somatic snvs. The `callsnvs()` uses data generated in `step 1`, `step 2` and `step 3`. Indicate the `pbem_dir` and the `afthcor$minaf_cov_corrected` accordingly with the data that you want to use for the `step 4`.     
+### 3. Call somatic snvs in case samples
+Tumor samples listed in the sample sample.info.file are here investigated to look for somatic snvs. The `callsnvs()` uses data generated in `step 1`, `step 2`. Indicate the `pbem_dir` and the `afthcor$minaf_cov_corrected` accordingly with the data that you want to use for the `step 3`.     
 ```R
 calls <- callsnvs(sample.info.file = sample.info.file,
-                  AFbycov = TRUE
-                  minaf_cov_corrected = afthcor$minaf_cov_corrected,
-                  pbem_dir = file.path(outdir,"BaseErrorModel")
-                  outdir = outdir,
+                  controls_dir = file.path(outdir,"Controls"),
+                  pbem_dir = file.path(outdir,"BaseErrorModel"),
+                  detection.specificity = 0.995,
+                  replicas = 10,
+                  outdir=outdir,
+                  outdir.calls.name = "Results",
                   targetbed = targetbed,
-                  pacbamfolder_bychrom = pacbamfolder_bychrom)
+                  pacbamfolder_bychrom=pacbamfolder_bychrom)
 
 head( calls$tabsnvs_index )
 
@@ -123,7 +108,7 @@ Third, each retained position is annotated with the corresponding `bperr` and th
 `calls$tabsnvs_index` : The `sample.info.file` with 3 additional columns indicating for each case&matched-control sample the path to `pmtab_F1_CASE_id.tsv`, `pmtab_F2_CASE_id.tsv` and `pmtab_F3_CASE_id.tsv`, respectively.
 > All outs from the `callsnvs()` function are automatically saved as tab-delimited files in the default out folder `file.path( outdir, "Results" )`. You can indicate the name of a different out folder using the parameter `outdir.calls.name`, so that your outputs will be in `file.path( outdir, outdir.calls.name )`.
 
-### 5. Filter somatic snvs using the per-base error model
+### 4. Filter somatic snvs using the per-base error model
 For each `pmtab_F3_CASE_id.tsv` table listed in the `tabindex` data frame, the `apply_scaling_factor()` function adjusts, as specified by the factor `R`, and applies the `bperr`-based filter (column `filter.pbem_coverage` in `pmtab_F3_CASE_id.tsv`) to get the final list of putative somatic snvs that will be saved in table `pmtab_F3_R_CASE_id.tsv`.<br/>
 There are two options to filter the `pmtab_F3_CASE_id.tsv` using the `apply_scaling_factor()` function.
 
@@ -168,4 +153,4 @@ head( calls$tabsnvs_index_scalfact )
 
 > In both options, all outs from the apply_scaling_factor() function are automatically saved as tab-delimited files in the same folder where original `pmtab_F3_CASE_id.tsv` tables are located as indicated in the `tabindex` data frame.
 
-### 6. Format outputs to get functional annotations 
+### 5. Format outputs to get functional annotations 
