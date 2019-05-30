@@ -84,14 +84,13 @@ head( outafth$th_results_bin )
 `outafth$th_results_bin` : The matrix of detection.specifity x bins_of_coverage. Each value is the coverage-dependent allelic fraction threshold to use given the coverage of a position and a desired `detection.specificity`.<br/>  
 > All outs from the `compute_afthreshold()` function are automatically saved as `datathreshold.RData` file in the default out folder `file.path( outdir, "Controls" )`. You can indicate the name of a different out folder using the parameter `outdir.afth.name`, so that your outputs will be in `file.path( outdir, outdir.afth.name )`.
 
-### 3. Call somatic snvs in case samples
-Tumor samples listed in the sample sample.info.file are here investigated to look for somatic snvs. The `callsnvs()` uses data generated in `step 1`, `step 2`. Indicate the `pbem_dir` and the `afthcor$minaf_cov_corrected` accordingly with the data that you want to use for the `step 3`.     
+### 3. Call somatic snvs in tumor samples
+Tumor samples listed in the sample sample.info.file are here investigated to look for somatic snvs. The `callsnvs()` uses data generated in `step 1`, `step 2`. Indicate the `pbem_dir` and the `controls_dir` accordingly with data that you want to use for the `step 3`.     
 ```R
 calls <- callsnvs(sample.info.file = sample.info.file,
                   controls_dir = file.path(outdir,"Controls"),
                   pbem_dir = file.path(outdir,"BaseErrorModel"),
                   detection.specificity = 0.995,
-                  replicas = 10,
                   outdir=outdir,
                   outdir.calls.name = "Results",
                   targetbed = targetbed,
@@ -102,10 +101,10 @@ head( calls$tabsnvs_index )
 # info and params
 ?callsnvs()
 ```
-First, custom filtering criteria are applied to the per-base pileup data. For example, by default only positions with coverage > 10 in both case and matched-control samples are considered in the next steps. Find out more details about custom params `mincov`, `mincovgerm`, `minalt` and `maxafgerm` by using `?callsnvs()`. Positions passing first filtering criteria are saved in the tab-delimited table `pmtab_F1_CASE_id.tsv`.<br/>
-Second, coverage-dependent allelic fraction thresholds (`AFbycov = TRUE` by default) computed in `step 2` and refined in `step 3` are applied on positions included in `pmtab_F1_CASE_id.tsv`. Positions passing also the allelic fraction based filtering criteria are saved in the tab-delimited table `pmtab_F2_CASE_id.tsv`.<br/>
+First, custom filtering criteria are applied to the per-base pileup data. For example, by default only positions with coverage > 10 in tumor sample are considered in the next steps. Find out more details about custom params `mincov`, `mincovgerm`, `minalt` and `maxafgerm` by using `?callsnvs()`. Positions passing first filtering criteria are saved in the tab-delimited table `pmtab_F1_CASE_id.tsv`.<br/>
+Second, coverage-dependent allelic fraction thresholds (`AFbycov = TRUE` by default) computed in `step 2` are applied on positions included in `pmtab_F1_CASE_id.tsv`. Positions passing also the allelic fraction based filtering criteria are saved in the tab-delimited table `pmtab_F2_CASE_id.tsv`.<br/>
 Third, each retained position is annotated with the corresponding `bperr` and the `filter.pbem_coverage` value is computed considering its coverage. The annotated (_but not filtered_) table is saved as `pmtab_F3_CASE_id.tsv`.<br/>   
-`calls$tabsnvs_index` : The `sample.info.file` with 3 additional columns indicating for each case&matched-control sample the path to `pmtab_F1_CASE_id.tsv`, `pmtab_F2_CASE_id.tsv` and `pmtab_F3_CASE_id.tsv`, respectively.
+`calls$tabsnvs_index` : The `sample.info.file` with 3 additional columns indicating for each tumor sample the path to `pmtab_F1_CASE_id.tsv`, `pmtab_F2_CASE_id.tsv` and `pmtab_F3_CASE_id.tsv`, respectively.
 > All outs from the `callsnvs()` function are automatically saved as tab-delimited files in the default out folder `file.path( outdir, "Results" )`. You can indicate the name of a different out folder using the parameter `outdir.calls.name`, so that your outputs will be in `file.path( outdir, outdir.calls.name )`.
 
 ### 4. Filter somatic snvs using the per-base error model
@@ -124,7 +123,7 @@ calls$tabsnvs_index_scalfact <- apply_scaling_factor(tabindex = tabindex,
 
 head( calls$tabsnvs_index_scalfact )
 ```
-`calls$tabsnvs_index_scalfact` : in `option 1` the function will return the `tabindex` data frame with 1 additional column indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_[R]_CASE_id.tsv` by using the specified factor `R`
+`calls$tabsnvs_index_scalfact` : in `option 1` the function will return the `tabindex` data frame with 1 additional column indicating for each tumor sample the path to the filtered table `pmtab_F3_[R]_CASE_id.tsv` by using the specified factor `R`
 
 ### option 2 : optimal factor R
 `rpabemus` enables the automatic selection of the R factor (among the ones generated from optimisation analysis) that best fits the case sample's mean coverage and target size. 
@@ -149,7 +148,7 @@ head( calls$tabsnvs_index_scalfact )
 # info and params
 ?apply_scaling_factor()
 ```
-`calls$tabsnvs_index_scalfact` : in `option 2` the function will return the `tabindex` table with 2 additional columns indicating for each case&matched-control sample the path to the filtered table `pmtab_F3_optimalR_CASE_id.tsv` (column `tabcalls_f3_optimalR`) by using the optimal scaling factor `R` as reported in the column `tabcalls_f3_optimalR_used`.
+`calls$tabsnvs_index_scalfact` : in `option 2` the function will return the `tabindex` table with 2 additional columns indicating for each tumor sample the path to the filtered table `pmtab_F3_optimalR_CASE_id.tsv` (column `tabcalls_f3_optimalR`) by using the optimal scaling factor `R` as reported in the column `tabcalls_f3_optimalR_used`.
 
 > In both options, all outs from the apply_scaling_factor() function are automatically saved as tab-delimited files in the same folder where original `pmtab_F3_CASE_id.tsv` tables are located as indicated in the `tabindex` data frame.
 
