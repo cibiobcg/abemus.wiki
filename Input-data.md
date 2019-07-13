@@ -1,5 +1,5 @@
 ## Sample info file
-The sample info file includes details about samples that are processed by `rpabemus`.<br/> 
+The sample info file includes details about samples that are processed by `abemus`.<br/> 
 The format is simply 5 columns, tab-delimited, and there is no column header.
 ```
 column 1: The patient ID.
@@ -11,10 +11,10 @@ column 5: The full path to the matched-tumor control sample BAM file.
 * This field must be unique.
 ```
 * What if you have tumors without matched-control samples ?<br/> 
-`rpabemus` considers also tumors without matched-control samples to call somatic snvs. 
+`abemus` considers also tumors without matched-control samples to call somatic snvs. 
 
 * What if you have controls without matched-tumor samples ?<br/> 
-`rpabemus` uses control samples to build a global error-sequencing (GSE) distribution. Keep control samples without matched-tumor in the simple info file and fill the corresponding case column with a _NA_. 
+`abemus` uses control samples to build a global error-sequencing (GSE) distribution. Keep control samples without matched-tumor in the simple info file and fill the corresponding case column with a _NA_. 
 
 Here an example of a valid sample info file:
 ```R
@@ -29,7 +29,7 @@ Tumor samples `TUMOR_A`, `TUMOR_B`, `TUMOR_C` and `TUMOR_E` will be investigated
 Calls in `TUMOR_A`, `TUMOR_B`, `TUMOR_C` will be refined by exploiting tumor-control matched information.
 
 ## Targeted genomic regions 
-`rpabemus` looks for snvs in genomic regions of interest. These genomic regions must be in the [BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) tab-delimited format and sorted (i.e. [sortBed](https://bedtools.readthedocs.io/en/latest/content/tools/sort.html)). There is no column header.<br/>
+`abemus` looks for snvs in genomic regions of interest. These genomic regions must be in the [BED](https://genome.ucsc.edu/FAQ/FAQformat.html#format1) tab-delimited format and sorted (i.e. [sortBed](https://bedtools.readthedocs.io/en/latest/content/tools/sort.html)). There is no column header.<br/>
 
 The 3 required BED fields are:
 
@@ -46,7 +46,7 @@ column 3: Ending position of the genomic region.
 pacbam bed=regions.bed vcf=snps.vcf fasta=hg19.fasta strandbias mode=5 out=PaCBAM_outdir
 ```
 ### Split `.pileup` and `.pabs` data by chromosome
-Pileup data from PaCBAM tool are split by chromosome in order to speed up the computational workflow. This task can be achieved by the `rpabemus` built-in function `split_pacbam_bychrom()` 
+Pileup data from PaCBAM tool are split by chromosome in order to speed up the computational workflow. This task can be achieved by the `abemus` built-in function `split_pacbam_bychrom()` 
 
 **Usage** ( `?split_pacbam_bychrom` )
 ```R
@@ -54,7 +54,7 @@ split_pacbam_bychrom(targetbed = "/my_project/info/regions.bed",
                      pacbamfolder = "/my_project/data/PaCBAM_outdir",
                      pacbamfolder_bychrom = "/my_project/data/PaCBAM_outdir_bychrom")
 ```
-The `targetbed` is the BED tab-delimited file with [targeted genomic regions](https://github.com/ncasiraghi/rpabemus/wiki/Input-data/#targeted-genomic-regions);<br/>
+The `targetbed` is the BED tab-delimited file with [targeted genomic regions](https://github.com/cibiobcg/abemus/wiki/Input-data/#targeted-genomic-regions);<br/>
 The `pacbamfolder` is the folder in which original `.pileup` and `.pabs` output data from PaCBAM are saved;<br/>
 Output data will be written in the indicated `pacbamfolder_bychrom` and it will contain a subfolder for each sample (both tumors and controls) with `.pileup` and `.pabs` data split by chromosome:  
 ```
