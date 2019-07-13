@@ -8,10 +8,10 @@ install.packages( "parallel" )
 
 # install rpabemus 
 library( "devtools" )
-devtools::install_github( "ncasiraghi/rpabemus" )
+devtools::install_github( "cibiobcg/abemus" )
 
 # load 
-library( "rpabemus" )
+library( "abemus" )
 library( "data.table" )
 library( "parallel" )
 ```
