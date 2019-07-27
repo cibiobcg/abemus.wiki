@@ -15,4 +15,3 @@ library( "abemus" )
 library( "data.table" )
 library( "parallel" )
 ```
-### _PaCBAM_
