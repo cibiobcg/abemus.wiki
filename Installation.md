@@ -6,7 +6,7 @@ install.packages( "devtools" )
 install.packages( "data.table" )
 install.packages( "parallel" )
 
-# install rpabemus 
+# install abemus 
 library( "devtools" )
 devtools::install_github( "cibiobcg/abemus" )
 
