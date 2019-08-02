@@ -1,1 +1,1 @@
-R package for abemus
+R package for ABEMUS
