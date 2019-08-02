@@ -1,4 +1,3 @@
-### _abemus_
 `abemus` can be installed from github:
 ```R
 # install required libraries (if necessary)
