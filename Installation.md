@@ -7,7 +7,7 @@ install.packages( "parallel" )
 
 # install abemus 
 library( "devtools" )
-devtools::install_github( "cibiobcg/abemus" )
+devtools::install_github("cibiobcg/abemus", build_vignettes = T)
 
 # load 
 library( "abemus" )
